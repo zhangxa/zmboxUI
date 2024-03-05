@@ -1,0 +1,1252 @@
+@font-face {
+    font-family: 'foxuifont'; /* Project id 3921049 */
+    src: url('../fonts/iconfont.woff2??t=1691954183990') format('woff2'), url('../fonts/iconfont.woff??t=1691954183990') format('woff'),
+        url('../fonts/iconfont.ttf??t=1691954183990') format('truetype'), url('../fonts/iconfont.svg?t=1691954183990#foxuifont') format('svg');
+}
+
+// .foxuifont {
+//     font-family: 'foxuifont' !important;
+//     font-size: 14px;
+//     font-style: normal;
+//     -webkit-font-smoothing: antialiased;
+//     -moz-osx-font-smoothing: grayscale;
+// }
+
+[class*='foxui-icon-'] {
+    font-family: 'foxuifont' !important;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.foxui-icon-lianjie-o:before {
+    content: '\e8fa';
+}
+
+.foxui-icon-gongxin-f:before {
+    content: '\e8f2';
+}
+
+.foxui-icon-huoju-f:before {
+    content: '\e8f3';
+}
+
+.foxui-icon-taobao-f:before {
+    content: '\e8f4';
+}
+
+.foxui-icon-ali-f:before {
+    content: '\e8f5';
+}
+
+.foxui-icon-jingdong-f:before {
+    content: '\e8f6';
+}
+
+.foxui-icon-pinduoduo-f:before {
+    content: '\e8f7';
+}
+
+.foxui-icon-wangluo-o:before {
+    content: '\e8f8';
+}
+
+.foxui-icon-wangluo-f:before {
+    content: '\e8f9';
+}
+
+.foxui-icon-yinhangka-o:before {
+    content: '\e8f0';
+}
+
+.foxui-icon-yinhangka-f:before {
+    content: '\e8f1';
+}
+
+.foxui-icon-whatsapp-o:before {
+    content: '\e8ee';
+}
+
+.foxui-icon-whatsapp-f:before {
+    content: '\e8ef';
+}
+
+.foxui-icon-diqiu-o:before {
+    content: '\e8ec';
+}
+
+.foxui-icon-diqiu-f:before {
+    content: '\e8ed';
+}
+
+.foxui-icon-MP4-f:before {
+    content: '\e8df';
+}
+
+.foxui-icon-DOC-f:before {
+    content: '\e8e0';
+}
+
+.foxui-icon-UN-f:before {
+    content: '\e8e1';
+}
+
+.foxui-icon-MP3-f:before {
+    content: '\e8e2';
+}
+
+.foxui-icon-JPG-f:before {
+    content: '\e8e3';
+}
+
+.foxui-icon-PPT-f:before {
+    content: '\e8e4';
+}
+
+.foxui-icon-XLS-f:before {
+    content: '\e8e5';
+}
+
+.foxui-icon-ZIP-f:before {
+    content: '\e8e6';
+}
+
+.foxui-icon-PDF-f:before {
+    content: '\e8e7';
+}
+
+.foxui-icon-tuite-f:before {
+    content: '\e8e8';
+}
+
+.foxui-icon-youtube-f:before {
+    content: '\e8e9';
+}
+
+.foxui-icon-youtube-o:before {
+    content: '\e8ea';
+}
+
+.foxui-icon-tuite-o:before {
+    content: '\e8eb';
+}
+
+.foxui-icon-zhengban-f:before {
+    content: '\e8d6';
+}
+
+.foxui-icon-zhengban-o:before {
+    content: '\e8d8';
+}
+
+.foxui-icon-tianmao-f:before {
+    content: '\e8d9';
+}
+
+.foxui-icon-mulu-f:before {
+    content: '\e8da';
+}
+
+.foxui-icon-ditu-f:before {
+    content: '\e8db';
+}
+
+.foxui-icon-baidu-f:before {
+    content: '\e8dc';
+}
+
+.foxui-icon-paixu-o:before {
+    content: '\e8dd';
+}
+
+.foxui-icon-shitu-o:before {
+    content: '\e8de';
+}
+
+.foxui-icon-douyin-f:before {
+    content: '\e8cd';
+}
+
+.foxui-icon-douyin-o:before {
+    content: '\e8ce';
+}
+
+.foxui-icon-biaodan-o:before {
+    content: '\e8cf';
+}
+
+.foxui-icon-biaodan-f:before {
+    content: '\e8d0';
+}
+
+.foxui-icon-neirong-f:before {
+    content: '\e8d1';
+}
+
+.foxui-icon-neirong-o:before {
+    content: '\e8d2';
+}
+
+.foxui-icon-kanban-o:before {
+    content: '\e8d3';
+}
+
+.foxui-icon-tongbu-f:before {
+    content: '\e8d4';
+}
+
+.foxui-icon-kanban-f:before {
+    content: '\e8d5';
+}
+
+.foxui-icon-tongbu-o:before {
+    content: '\e8d7';
+}
+
+.foxui-icon-zhenlie-f:before {
+    content: '\e8c3';
+}
+
+.foxui-icon-zhenlie-o:before {
+    content: '\e8c4';
+}
+
+.foxui-icon-tongji-f:before {
+    content: '\e8c5';
+}
+
+.foxui-icon-guanggao-o:before {
+    content: '\e8c6';
+}
+
+.foxui-icon-fangke-o:before {
+    content: '\e8c7';
+}
+
+.foxui-icon-guanggao-f:before {
+    content: '\e8c8';
+}
+
+.foxui-icon-tongji-o:before {
+    content: '\e8c9';
+}
+
+.foxui-icon-youlian-f:before {
+    content: '\e8ca';
+}
+
+.foxui-icon-youlian-o:before {
+    content: '\e8cb';
+}
+
+.foxui-icon-fangke-f:before {
+    content: '\e8cc';
+}
+
+.foxui-icon-qiyong-f:before {
+    content: '\e7cb';
+}
+
+.foxui-icon-xuanzhong-f:before {
+    content: '\e7cc';
+}
+
+.foxui-icon-zuixin-f:before {
+    content: '\e7cd';
+}
+
+.foxui-icon-kaiguan-f:before {
+    content: '\e7ce';
+}
+
+.foxui-icon-zuihuo-f:before {
+    content: '\e87b';
+}
+
+.foxui-icon-shoufei-f:before {
+    content: '\e87c';
+}
+
+.foxui-icon-shouji-f:before {
+    content: '\e87d';
+}
+
+.foxui-icon-fenzu-f1:before {
+    content: '\e87e';
+}
+
+.foxui-icon-sepan-f:before {
+    content: '\e87f';
+}
+
+.foxui-icon-jiaobiao-f:before {
+    content: '\e880';
+}
+
+.foxui-icon-quanju-f:before {
+    content: '\e881';
+}
+
+.foxui-icon-nv-f:before {
+    content: '\e882';
+}
+
+.foxui-icon-nan-f:before {
+    content: '\e883';
+}
+
+.foxui-icon-xunzhang-f:before {
+    content: '\e884';
+}
+
+.foxui-icon-zidingyi-f:before {
+    content: '\e885';
+}
+
+.foxui-icon-zoushi-f:before {
+    content: '\e886';
+}
+
+.foxui-icon-shengyin-f:before {
+    content: '\e887';
+}
+
+.foxui-icon-xinlang-f:before {
+    content: '\e888';
+}
+
+.foxui-icon-anquan-f1:before {
+    content: '\e889';
+}
+
+.foxui-icon-yingyong-f1:before {
+    content: '\e88a';
+}
+
+.foxui-icon-duoduan-f:before {
+    content: '\e88b';
+}
+
+.foxui-icon-jingshi-f:before {
+    content: '\e88c';
+}
+
+.foxui-icon-bianhaox:before {
+    content: '\e88d';
+}
+
+.foxui-icon-hudun-f:before {
+    content: '\e88e';
+}
+
+.foxui-icon-wenjianjia-f:before {
+    content: '\e88f';
+}
+
+.foxui-icon-liuliang-f:before {
+    content: '\e890';
+}
+
+.foxui-icon-fuwuqi-f:before {
+    content: '\e891';
+}
+
+.foxui-icon-jiagu-f:before {
+    content: '\e892';
+}
+
+.foxui-icon-gaikuang-f:before {
+    content: '\e893';
+}
+
+.foxui-icon-jinggao-f:before {
+    content: '\e894';
+}
+
+.foxui-icon-shandian-f:before {
+    content: '\e895';
+}
+
+.foxui-icon-caipan-o:before {
+    content: '\e7c7';
+}
+
+.foxui-icon-diannao-o:before {
+    content: '\e7c8';
+}
+
+.foxui-icon-dagou-o:before {
+    content: '\e7c9';
+}
+
+.foxui-icon-daima-o:before {
+    content: '\e7ca';
+}
+
+.foxui-icon-guanbi-o:before {
+    content: '\e896';
+}
+
+.foxui-icon-jiahao-o:before {
+    content: '\e897';
+}
+
+.foxui-icon-SSLzheng-o:before {
+    content: '\e898';
+}
+
+.foxui-icon-caidan-o:before {
+    content: '\e899';
+}
+
+.foxui-icon-erweima-o:before {
+    content: '\e89a';
+}
+
+.foxui-icon-gengduo-o1:before {
+    content: '\e89b';
+}
+
+.foxui-icon-jianhao-o:before {
+    content: '\e89c';
+}
+
+.foxui-icon-liebiao-o:before {
+    content: '\e89d';
+}
+
+.foxui-icon-fanhui-o:before {
+    content: '\e89e';
+}
+
+.foxui-icon-jiagou-o:before {
+    content: '\e89f';
+}
+
+.foxui-icon-fenxiang-o:before {
+    content: '\e8a0';
+}
+
+.foxui-icon-kefu-o:before {
+    content: '\e8a1';
+}
+
+.foxui-icon-diannaoban-o:before {
+    content: '\e8a2';
+}
+
+.foxui-icon-shuangxiangshang-o:before {
+    content: '\e8a3';
+}
+
+.foxui-icon-dingwei-o:before {
+    content: '\e8a4';
+}
+
+.foxui-icon-kejian-o:before {
+    content: '\e8a5';
+}
+
+.foxui-icon-shuangxiangzuo-o:before {
+    content: '\e8a6';
+}
+
+.foxui-icon-xiazhan-o:before {
+    content: '\e8a7';
+}
+
+.foxui-icon-xiazai-o:before {
+    content: '\e8a8';
+}
+
+.foxui-icon-toutiao-o:before {
+    content: '\e8a9';
+}
+
+.foxui-icon-xiangshang-o:before {
+    content: '\e8aa';
+}
+
+.foxui-icon-jiazai-o:before {
+    content: '\e8ab';
+}
+
+.foxui-icon-duanla-o:before {
+    content: '\e8ac';
+}
+
+.foxui-icon-xiangxia-o:before {
+    content: '\e8ad';
+}
+
+.foxui-icon-qianwang-o:before {
+    content: '\e8ae';
+}
+
+.foxui-icon-shuangxiangxia-o:before {
+    content: '\e8af';
+}
+
+.foxui-icon-peizhi-o:before {
+    content: '\e8b0';
+}
+
+.foxui-icon-xiangzuo-o:before {
+    content: '\e8b1';
+}
+
+.foxui-icon-shangzhan-o:before {
+    content: '\e8b2';
+}
+
+.foxui-icon-shangchuan-o:before {
+    content: '\e8b3';
+}
+
+.foxui-icon-xiangyou-o:before {
+    content: '\e8b4';
+}
+
+.foxui-icon-shouji-o:before {
+    content: '\e8b5';
+}
+
+.foxui-icon-shuangxiangyou-o:before {
+    content: '\e8b6';
+}
+
+.foxui-icon-yincang-o:before {
+    content: '\e8b7';
+}
+
+.foxui-icon-yundong-o:before {
+    content: '\e8b8';
+}
+
+.foxui-icon-zuiyou-o:before {
+    content: '\e8b9';
+}
+
+.foxui-icon-zuixia-o:before {
+    content: '\e8ba';
+}
+
+.foxui-icon-ziti-o:before {
+    content: '\e8bb';
+}
+
+.foxui-icon-zishiying-o:before {
+    content: '\e8bc';
+}
+
+.foxui-icon-zuizuo:before {
+    content: '\e8bd';
+}
+
+.foxui-icon-zuishang-o:before {
+    content: '\e8be';
+}
+
+.foxui-icon-zhiding-o:before {
+    content: '\e8bf';
+}
+
+.foxui-icon-shoujiban-o:before {
+    content: '\e8c0';
+}
+
+.foxui-icon-zhandian-o:before {
+    content: '\e8c1';
+}
+
+.foxui-icon-ruanzhu-o:before {
+    content: '\e8c2';
+}
+
+.foxui-icon-defen-f:before {
+    content: '\e80e';
+}
+
+.foxui-icon-huangguan-f:before {
+    content: '\e80f';
+}
+
+.foxui-icon-daifahuo-o:before {
+    content: '\e810';
+}
+
+.foxui-icon-gengduo-f:before {
+    content: '\e811';
+}
+
+.foxui-icon-shijian-f:before {
+    content: '\e812';
+}
+
+.foxui-icon-wode-f:before {
+    content: '\e813';
+}
+
+.foxui-icon-fukuan-o:before {
+    content: '\e814';
+}
+
+.foxui-icon-zhaopian-o:before {
+    content: '\e815';
+}
+
+.foxui-icon-pifu-f:before {
+    content: '\e816';
+}
+
+.foxui-icon-zungui-o:before {
+    content: '\e817';
+}
+
+.foxui-icon-shijian-o:before {
+    content: '\e818';
+}
+
+.foxui-icon-wode-o:before {
+    content: '\e819';
+}
+
+.foxui-icon-danxuan-f:before {
+    content: '\e81a';
+}
+
+.foxui-icon-shoucang-o:before {
+    content: '\e81b';
+}
+
+.foxui-icon-guanji-o:before {
+    content: '\e81c';
+}
+
+.foxui-icon-daifahuo-f:before {
+    content: '\e81d';
+}
+
+.foxui-icon-zhengjian-f:before {
+    content: '\e81e';
+}
+
+.foxui-icon-anquan-f:before {
+    content: '\e81f';
+}
+
+.foxui-icon-shouhuo-o:before {
+    content: '\e820';
+}
+
+.foxui-icon-gouwu-o:before {
+    content: '\e821';
+}
+
+.foxui-icon-xitong-o:before {
+    content: '\e822';
+}
+
+.foxui-icon-gengxin-o:before {
+    content: '\e823';
+}
+
+.foxui-icon-tongxun-f:before {
+    content: '\e824';
+}
+
+.foxui-icon-shoucang-f:before {
+    content: '\e825';
+}
+
+.foxui-icon-gengxin-f:before {
+    content: '\e826';
+}
+
+.foxui-icon-defen-o:before {
+    content: '\e827';
+}
+
+.foxui-icon-xinwen-o:before {
+    content: '\e828';
+}
+
+.foxui-icon-miyue-f:before {
+    content: '\e829';
+}
+
+.foxui-icon-zuozhe-f:before {
+    content: '\e82a';
+}
+
+.foxui-icon-gengduo-o:before {
+    content: '\e82b';
+}
+
+.foxui-icon-dengji-f:before {
+    content: '\e82c';
+}
+
+.foxui-icon-miyue-o:before {
+    content: '\e82d';
+}
+
+.foxui-icon-shenhe-o:before {
+    content: '\e82e';
+}
+
+.foxui-icon-jiangzhang-f:before {
+    content: '\e82f';
+}
+
+.foxui-icon-shenhe-f:before {
+    content: '\e830';
+}
+
+.foxui-icon-bofang-f:before {
+    content: '\e831';
+}
+
+.foxui-icon-gouwu-f:before {
+    content: '\e832';
+}
+
+.foxui-icon-zuanshi-o:before {
+    content: '\e833';
+}
+
+.foxui-icon-tuandui-o:before {
+    content: '\e834';
+}
+
+.foxui-icon-yuedu-o:before {
+    content: '\e835';
+}
+
+.foxui-icon-huadong-f:before {
+    content: '\e836';
+}
+
+.foxui-icon-zuozhe-o:before {
+    content: '\e837';
+}
+
+.foxui-icon-zuanshi-f:before {
+    content: '\e838';
+}
+
+.foxui-icon-guanji-f:before {
+    content: '\e839';
+}
+
+.foxui-icon-dengji-o:before {
+    content: '\e83a';
+}
+
+.foxui-icon-goutong-f:before {
+    content: '\e83b';
+}
+
+.foxui-icon-QQ-o:before {
+    content: '\e83c';
+}
+
+.foxui-icon-wenti-o:before {
+    content: '\e83d';
+}
+
+.foxui-icon-bofang-o:before {
+    content: '\e83e';
+}
+
+.foxui-icon-beian-o:before {
+    content: '\e83f';
+}
+
+.foxui-icon-tishi-o:before {
+    content: '\e840';
+}
+
+.foxui-icon-beian-f:before {
+    content: '\e841';
+}
+
+.foxui-icon-xitong-f:before {
+    content: '\e842';
+}
+
+.foxui-icon-weixin-o:before {
+    content: '\e843';
+}
+
+.foxui-icon-QQ-f:before {
+    content: '\e844';
+}
+
+.foxui-icon-xinwen-f:before {
+    content: '\e845';
+}
+
+.foxui-icon-shouye-f:before {
+    content: '\e846';
+}
+
+.foxui-icon-yuedu-f:before {
+    content: '\e847';
+}
+
+.foxui-icon-zuobiao-o:before {
+    content: '\e848';
+}
+
+.foxui-icon-cuowu-f:before {
+    content: '\e849';
+}
+
+.foxui-icon-tuandui-f:before {
+    content: '\e84a';
+}
+
+.foxui-icon-cuowu-o:before {
+    content: '\e84b';
+}
+
+.foxui-icon-zhengce-o:before {
+    content: '\e84c';
+}
+
+.foxui-icon-bianji-o:before {
+    content: '\e84d';
+}
+
+.foxui-icon-yonghu-o:before {
+    content: '\e84e';
+}
+
+.foxui-icon-goutong-o:before {
+    content: '\e84f';
+}
+
+.foxui-icon-zhengque-o:before {
+    content: '\e850';
+}
+
+.foxui-icon-fukuan-f:before {
+    content: '\e851';
+}
+
+.foxui-icon-huiyuan-o:before {
+    content: '\e852';
+}
+
+.foxui-icon-xianshi-o:before {
+    content: '\e853';
+}
+
+.foxui-icon-fenlei-o:before {
+    content: '\e854';
+}
+
+.foxui-icon-shanchu-f:before {
+    content: '\e855';
+}
+
+.foxui-icon-xinxi-o:before {
+    content: '\e856';
+}
+
+.foxui-icon-zuobiao-f:before {
+    content: '\e857';
+}
+
+.foxui-icon-fenlei-f:before {
+    content: '\e858';
+}
+
+.foxui-icon-shouquan-f:before {
+    content: '\e859';
+}
+
+.foxui-icon-zhengque-f:before {
+    content: '\e85a';
+}
+
+.foxui-icon-xiaoxi-f:before {
+    content: '\e85b';
+}
+
+.foxui-icon-xiaoxi-o:before {
+    content: '\e85c';
+}
+
+.foxui-icon-shouye-o:before {
+    content: '\e85d';
+}
+
+.foxui-icon-shanchu-o:before {
+    content: '\e85e';
+}
+
+.foxui-icon-dingdan-f:before {
+    content: '\e85f';
+}
+
+.foxui-icon-bianji-f:before {
+    content: '\e860';
+}
+
+.foxui-icon-jinyong-o:before {
+    content: '\e861';
+}
+
+.foxui-icon-laoshi-o:before {
+    content: '\e862';
+}
+
+.foxui-icon-liuyan-f:before {
+    content: '\e863';
+}
+
+.foxui-icon-fenzu-o:before {
+    content: '\e864';
+}
+
+.foxui-icon-jine-o:before {
+    content: '\e865';
+}
+
+.foxui-icon-dingdan-o:before {
+    content: '\e866';
+}
+
+.foxui-icon-liuyan-o:before {
+    content: '\e867';
+}
+
+.foxui-icon-tongxun-o:before {
+    content: '\e868';
+}
+
+.foxui-icon-laoshi-f:before {
+    content: '\e869';
+}
+
+.foxui-icon-yonghu-f:before {
+    content: '\e86a';
+}
+
+.foxui-icon-jiangzhang-o:before {
+    content: '\e86b';
+}
+
+.foxui-icon-lingdao-f:before {
+    content: '\e86c';
+}
+
+.foxui-icon-renyuan-o:before {
+    content: '\e86d';
+}
+
+.foxui-icon-shangbiao-f:before {
+    content: '\e86e';
+}
+
+.foxui-icon-laidian-f:before {
+    content: '\e86f';
+}
+
+.foxui-icon-jine-f:before {
+    content: '\e870';
+}
+
+.foxui-icon-xianshi-f:before {
+    content: '\e871';
+}
+
+.foxui-icon-fenzu-f:before {
+    content: '\e872';
+}
+
+.foxui-icon-dianhua-o:before {
+    content: '\e873';
+}
+
+.foxui-icon-weixin-f:before {
+    content: '\e874';
+}
+
+.foxui-icon-lingdao-o:before {
+    content: '\e875';
+}
+
+.foxui-icon-shangbiao-o:before {
+    content: '\e876';
+}
+
+.foxui-icon-xinxi-f:before {
+    content: '\e877';
+}
+
+.foxui-icon-shouquan-o:before {
+    content: '\e878';
+}
+
+.foxui-icon-jinyong-f:before {
+    content: '\e879';
+}
+
+.foxui-icon-laidian-o:before {
+    content: '\e87a';
+}
+
+.foxui-icon-jiasuo-f:before {
+    content: '\e7cf';
+}
+
+.foxui-icon-jiasuo-o:before {
+    content: '\e7d0';
+}
+
+.foxui-icon-huiyuan-f:before {
+    content: '\e7d1';
+}
+
+.foxui-icon-renyuan-f:before {
+    content: '\e7d2';
+}
+
+.foxui-icon-sousuo-f:before {
+    content: '\e7d3';
+}
+
+.foxui-icon-tuichu-o:before {
+    content: '\e7d4';
+}
+
+.foxui-icon-rili-f:before {
+    content: '\e7d5';
+}
+
+.foxui-icon-danxuan-o:before {
+    content: '\e7d6';
+}
+
+.foxui-icon-riqi-f:before {
+    content: '\e7d7';
+}
+
+.foxui-icon-wenzhang-f:before {
+    content: '\e7d8';
+}
+
+.foxui-icon-wenzhang-o:before {
+    content: '\e7d9';
+}
+
+.foxui-icon-tuichu-f:before {
+    content: '\e7da';
+}
+
+.foxui-icon-tishi-f:before {
+    content: '\e7db';
+}
+
+.foxui-icon-banben-f:before {
+    content: '\e7dc';
+}
+
+.foxui-icon-kaishi-f:before {
+    content: '\e7dd';
+}
+
+.foxui-icon-xiala-o:before {
+    content: '\e7de';
+}
+
+.foxui-icon-riqi-o:before {
+    content: '\e7df';
+}
+
+.foxui-icon-kaishi-o:before {
+    content: '\e7e0';
+}
+
+.foxui-icon-xiala-f:before {
+    content: '\e7e1';
+}
+
+.foxui-icon-zungui-f:before {
+    content: '\e7e2';
+}
+
+.foxui-icon-gongzuo-o:before {
+    content: '\e7e3';
+}
+
+.foxui-icon-zhengce-f:before {
+    content: '\e7e4';
+}
+
+.foxui-icon-wenti-f:before {
+    content: '\e7e5';
+}
+
+.foxui-icon-dianhua-f:before {
+    content: '\e7e6';
+}
+
+.foxui-icon-fuxuan-o:before {
+    content: '\e7e7';
+}
+
+.foxui-icon-quanxuan-f:before {
+    content: '\e7e8';
+}
+
+.foxui-icon-guanli-o:before {
+    content: '\e7e9';
+}
+
+.foxui-icon-tupian-o:before {
+    content: '\e7ea';
+}
+
+.foxui-icon-guanli-f:before {
+    content: '\e7eb';
+}
+
+.foxui-icon-tupian-f:before {
+    content: '\e7ec';
+}
+
+.foxui-icon-sousuo-o:before {
+    content: '\e7ed';
+}
+
+.foxui-icon-cengji-f:before {
+    content: '\e7ee';
+}
+
+.foxui-icon-yingyong-o:before {
+    content: '\e7ef';
+}
+
+.foxui-icon-hezuo-o:before {
+    content: '\e7f0';
+}
+
+.foxui-icon-banben-o:before {
+    content: '\e7f1';
+}
+
+.foxui-icon-gongzuo-f:before {
+    content: '\e7f2';
+}
+
+.foxui-icon-rili-o:before {
+    content: '\e7f3';
+}
+
+.foxui-icon-cengji-o:before {
+    content: '\e7f4';
+}
+
+.foxui-icon-yingyong-f:before {
+    content: '\e7f5';
+}
+
+.foxui-icon-hezuo-f:before {
+    content: '\e7f6';
+}
+
+.foxui-icon-quanxuan-o:before {
+    content: '\e7f7';
+}
+
+.foxui-icon-zuanji-f:before {
+    content: '\e7f8';
+}
+
+.foxui-icon-weixiao-o:before {
+    content: '\e7f9';
+}
+
+.foxui-icon-tieshi-f:before {
+    content: '\e7fa';
+}
+
+.foxui-icon-weixiao-f:before {
+    content: '\e7fb';
+}
+
+.foxui-icon-tieshi-o:before {
+    content: '\e7fc';
+}
+
+.foxui-icon-zuanji-o:before {
+    content: '\e7fd';
+}
+
+.foxui-icon-quanping-f:before {
+    content: '\e7fe';
+}
+
+.foxui-icon-huangguan-o:before {
+    content: '\e7ff';
+}
+
+.foxui-icon-zhaopian-f:before {
+    content: '\e800';
+}
+
+.foxui-icon-shezhi-o:before {
+    content: '\e801';
+}
+
+.foxui-icon-fahuo-f:before {
+    content: '\e802';
+}
+
+.foxui-icon-shuji-o:before {
+    content: '\e803';
+}
+
+.foxui-icon-shouhuo-f:before {
+    content: '\e804';
+}
+
+.foxui-icon-anquan-o:before {
+    content: '\e805';
+}
+
+.foxui-icon-quanping-o:before {
+    content: '\e806';
+}
+
+.foxui-icon-zhengjian-o:before {
+    content: '\e807';
+}
+
+.foxui-icon-shuji-f:before {
+    content: '\e808';
+}
+
+.foxui-icon-huadong-o:before {
+    content: '\e809';
+}
+
+.foxui-icon-pifu-o:before {
+    content: '\e80a';
+}
+
+.foxui-icon-fuxuan-f:before {
+    content: '\e80b';
+}
+
+.foxui-icon-fahuo-o:before {
+    content: '\e80c';
+}
+
+.foxui-icon-shezhi-f:before {
+    content: '\e80d';
+}

@@ -1,0 +1,279 @@
+@mixin fontSize($size) {
+    $font-size-values: (
+        1: 2.5rem,
+        2: 2rem,
+        3: 1.75rem,
+        4: 1.5rem,
+        5: 1.25rem,
+        6: 1rem,
+        12: 12px,
+        14: 14px,
+        16: 16px,
+        18: 18px,
+        20: 20px,
+        24: 24px,
+        28: 28px,
+        32: 32px,
+        36: 36px,
+        40: 40px,
+        44: 44px,
+        48: 48px,
+        52: 52px,
+        56: 56px,
+        60: 60px,
+    );
+    @each $key, $value in $font-size-values {
+        @if $size == none {
+            .foxui-fs-#{$key} {
+                font-size: #{$value} !important;
+            }
+        } @else {
+            .foxui-fs-#{$size}-#{$key} {
+                font-size: #{$value} !important;
+            }
+        }
+    }
+}
+
+@mixin spacing($size) {
+    @each $type in padding, margin {
+        @for $num from 0 through 100 {
+            @if $size == none {
+                @if $type == padding {
+                    .foxui-p-#{$num} {
+                        #{$type}: #{$num}px !important;
+                    }
+                } @else {
+                    .foxui-m-#{$num} {
+                        #{$type}: #{$num}px !important;
+                    }
+                }
+
+                @each $position in top, bottom, left, right, top-bottom, left-right {
+                    @if $type == padding {
+                        @if $position == top {
+                            .foxui-pt-#{$num} {
+                                padding-top: #{$num}px !important;
+                            }
+                        } @else if $position == bottom {
+                            .foxui-pb-#{$num} {
+                                padding-bottom: #{$num}px !important;
+                            }
+                        } @else if $position == left {
+                            .foxui-pl-#{$num} {
+                                padding-left: #{$num}px !important;
+                            }
+                        } @else if $position == right {
+                            .foxui-pr-#{$num} {
+                                padding-right: #{$num}px !important;
+                            }
+                        } @else if $position == left-right {
+                            .foxui-px-#{$num} {
+                                padding-left: #{$num}px !important;
+                                padding-right: #{$num}px !important;
+                            }
+                        } @else if $position == top-bottom {
+                            .foxui-py-#{$num} {
+                                padding-top: #{$num}px !important;
+                                padding-bottom: #{$num}px !important;
+                            }
+                        }
+                    } @else {
+                        @if $position == top {
+                            .foxui-mt-#{$num} {
+                                margin-top: #{$num}px !important;
+                            }
+                        } @else if $position == bottom {
+                            .foxui-mb-#{$num} {
+                                margin-bottom: #{$num}px !important;
+                            }
+                        } @else if $position == left {
+                            .foxui-ml-#{$num} {
+                                margin-left: #{$num}px !important;
+                            }
+                        } @else if $position == right {
+                            .foxui-mr-#{$num} {
+                                margin-right: #{$num}px !important;
+                            }
+                        } @else if $position == left-right {
+                            .foxui-mx-#{$num} {
+                                margin-left: #{$num}px !important;
+                                margin-right: #{$num}px !important;
+                            }
+                        } @else if $position == top-bottom {
+                            .foxui-my-#{$num} {
+                                margin-top: #{$num}px !important;
+                                margin-bottom: #{$num}px !important;
+                            }
+                        }
+                    }
+                }
+            } @else {
+                @if $type == padding {
+                    .foxui-p-#{$size}-#{$num} {
+                        #{$type}: #{$num}px !important;
+                    }
+                } @else {
+                    .foxui-m-#{$size}-#{$num} {
+                        #{$type}: #{$num}px !important;
+                    }
+                }
+
+                @each $position in top, bottom, left, right, top-bottom, left-right {
+                    @if $type == padding {
+                        @if $position == top {
+                            .foxui-pt-#{$size}-#{$num} {
+                                padding-top: #{$num}px !important;
+                            }
+                        } @else if $position == bottom {
+                            .foxui-pb-#{$size}-#{$num} {
+                                padding-bottom: #{$num}px !important;
+                            }
+                        } @else if $position == left {
+                            .foxui-pl-#{$size}-#{$num} {
+                                padding-left: #{$num}px !important;
+                            }
+                        } @else if $position == right {
+                            .foxui-pr-#{$size}-#{$num} {
+                                padding-right: #{$num}px !important;
+                            }
+                        } @else if $position == left-right {
+                            .foxui-px-#{$size}-#{$num} {
+                                padding-left: #{$num}px !important;
+                                padding-right: #{$num}px !important;
+                            }
+                        } @else if $position == top-bottom {
+                            .foxui-py-#{$size}-#{$num} {
+                                padding-top: #{$num}px !important;
+                                padding-bottom: #{$num}px !important;
+                            }
+                        }
+                    } @else {
+                        @if $position == top {
+                            .foxui-mt-#{$size}-#{$num} {
+                                margin-top: #{$num}px !important;
+                            }
+                        } @else if $position == bottom {
+                            .foxui-mb-#{$size}-#{$num} {
+                                margin-bottom: #{$num}px !important;
+                            }
+                        } @else if $position == left {
+                            .foxui-ml-#{$size}-#{$num} {
+                                margin-left: #{$num}px !important;
+                            }
+                        } @else if $position == right {
+                            .foxui-mr-#{$size}-#{$num} {
+                                margin-right: #{$num}px !important;
+                            }
+                        } @else if $position == left-right {
+                            .foxui-mx-#{$size}-#{$num} {
+                                margin-left: #{$num}px !important;
+                                margin-right: #{$num}px !important;
+                            }
+                        } @else if $position == top-bottom {
+                            .foxui-my-#{$size}-#{$num} {
+                                margin-top: #{$num}px !important;
+                                margin-bottom: #{$num}px !important;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@mixin display($size) {
+    @each $value in none, inline, inblock, block, grid, table, tcell, trow, flex, inflex {
+        @if $size == none {
+            @if $value == inblock {
+                .foxui-d-#{$value} {
+                    display: inline-block;
+                }
+            } @else if $value == tcell {
+                .foxui-d-#{$value} {
+                    display: table-cell;
+                }
+            } @else if $value == trow {
+                .foxui-d-#{$value} {
+                    display: table-row;
+                }
+            } @else if $value == inflex {
+                .foxui-d-#{$value} {
+                    display: inline-flex;
+                }
+            } @else {
+                .foxui-d-#{$value} {
+                    display: $value;
+                }
+            }
+        } @else {
+            @if $value == inblock {
+                .foxui-d-#{$size}-#{$value} {
+                    display: inline-block;
+                }
+            } @else if $value == tcell {
+                .foxui-d-#{$size}-#{$value} {
+                    display: table-cell;
+                }
+            } @else if $value == trow {
+                .foxui-d-#{$size}-#{$value} {
+                    display: table-row;
+                }
+            } @else if $value == inflex {
+                .foxui-d-#{$size}-#{$value} {
+                    display: inline-flex;
+                }
+            } @else {
+                .foxui-d-#{$size}-#{$value} {
+                    display: $value;
+                }
+            }
+        }
+    }
+}
+
+@mixin float($size) {
+    $float: (
+        responsive: true,
+        property: float,
+        values: (
+            start: left,
+            end: right,
+            none: none,
+        ),
+    );
+    @each $key, $value in map-get($float, values) {
+        @if $size == none {
+            .foxui-float-#{$key} {
+                float: $value;
+            }
+        } @else {
+            .foxui-float-#{$size}-#{$key} {
+                float: $value;
+            }
+        }
+    }
+}
+
+@mixin position() {
+    $position-values: (
+        0: 0,
+        50: 50%,
+        100: 100%,
+    );
+    @each $key, $value in $position-values {
+        .foxui-top-#{$key} {
+            top: $value;
+        }
+        .foxui-bottom-#{$key} {
+            bottom: $value;
+        }
+        .foxui-start-#{$key} {
+            left: $value;
+        }
+        .foxui-end-#{$key} {
+            right: $value;
+        }
+    }
+}

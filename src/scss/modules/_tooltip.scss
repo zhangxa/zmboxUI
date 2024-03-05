@@ -1,0 +1,20 @@
+.foxui-tooltip__wrapper {
+    box-shadow: none;
+
+    &.dark {
+        @include caret-panel(tooltip, #303133, #303133);
+        border-color: #303133;
+        background-color: #303133;
+        color: #fff;
+    }
+
+    &.light {
+        @include caret-panel(tooltip, #303133, #fff);
+        border-color: #303133;
+    }
+}
+
+.foxui-tooltip {
+    padding: 10px;
+    line-height: 1;
+}

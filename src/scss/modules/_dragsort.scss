@@ -1,0 +1,24 @@
+.foxui-drag {
+    .foxui-drag-item {
+        // 必需添加 padding 否则拖动不生效。因为拖动元素没有进入到 foxui-drag-item，被 foxui-drag-content 挡住了
+        padding: $--padding-base/2 0;
+
+        .foxui-drag-child {
+            // 校正嵌套后多层 padding 叠加
+            .foxui-drag-item {
+                padding-top: $--padding-base;
+                padding-bottom: 0;
+                // 内容向上移动后居中
+                .foxui-drag-content {
+                    position: relative;
+                    top: -$--padding-base/2;
+                }
+            }
+        }
+
+        .foxui-drag-handle {
+            cursor: move;
+            // padding: $--padding-small;
+        }
+    }
+}

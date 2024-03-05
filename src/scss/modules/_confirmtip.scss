@@ -1,0 +1,19 @@
+.foxui-confirmtip__wrapper {
+    @include caret-panel(confirmtip);
+}
+
+.foxui-confirmtip {
+    padding: $--padding-base;
+}
+
+.foxui-confirmtip__header {
+    font-size: $--font-size-medium;
+}
+
+.foxui-confirmtip__body {
+    padding: $--padding-base 0;
+}
+
+.foxui-confirmtip__footer {
+    text-align: right;
+}

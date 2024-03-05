@@ -1,0 +1,19 @@
+.manager-progress {
+    position: absolute;
+    top: 103px;
+    left: 0;
+    right: 0;
+    bottom: 73px;
+    background-color: rgba(255, 255, 255, 1);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    .progress-chart {
+    }
+
+    .progress-text {
+    }
+}

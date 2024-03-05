@@ -1,0 +1,31 @@
+.foxui-spinner {
+    position: relative;
+}
+
+.foxui-spinner-slide {
+    overflow: hidden;
+}
+
+.foxui-spinner-item {
+    color: $--color-text-regular;
+
+    &.is-active {
+        color: $--color-text-primary;
+    }
+
+    &:not(.empty) {
+        &:not(.is-active) {
+            cursor: pointer;
+        }
+    }
+}
+
+.foxui-spinner-indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    border-bottom: $--border-base;
+    border-top: $--border-base;
+    z-index: -1;
+}
