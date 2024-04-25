@@ -290,21 +290,7 @@
     border: none !important;
 }
 // 圆角
-.foxui-radius-small {
-    border-radius: $--border-radius-small;
-}
-.foxui-radius-base {
-    border-radius: $--border-radius-base;
-}
-.foxui-radius-round {
-    border-radius: $--border-radius-round;
-}
-.foxui-radius-circle {
-    border-radius: $--border-radius-circle;
-}
-.foxui-radius-zero {
-    border-radius: 0 !important;
-}
+@include radius();
 
 /* padding, margin
  ********************************************************************/
@@ -404,4 +390,33 @@
 
 .foxui-translate-middle-x {
     transform: translateX(-50%);
+}
+
+/* width height
+ ********************************************************************/
+@include width();
+@include height();
+.foxui-mw-100 {
+    max-width: 100%;
+}
+.foxui-mh-100 {
+    max-height: 100%;
+}
+
+/* ratio
+  ********************************************************************/
+@include ratio();
+
+/* img
+  ********************************************************************/
+.foxui-img-fluid {
+    max-width: 100%;
+}
+
+.foxui-img-cover {
+    object-fit: cover;
+}
+
+.foxui-img-contain {
+    object-fit: contain;
 }

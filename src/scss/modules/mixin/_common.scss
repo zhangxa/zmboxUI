@@ -277,3 +277,93 @@
         }
     }
 }
+
+@mixin height() {
+    $height-values: (
+        0: 0,
+        25: 25%,
+        50: 50%,
+        75: 75%,
+        100: 100%,
+        auto: auto,
+    );
+    @each $key, $value in $height-values {
+        .foxui-h-#{$key} {
+            height: $value !important;
+        }
+    }
+}
+
+@mixin width() {
+    $width-values: (
+        0: 0,
+        25: 25%,
+        50: 50%,
+        75: 75%,
+        100: 100%,
+        auto: auto,
+    );
+    @each $key, $value in $width-values {
+        .foxui-w-#{$key} {
+            width: $value !important;
+        }
+    }
+}
+
+@mixin ratio() {
+    $ratio-values: (
+        '1x1': 100%,
+        '2x1': calc(1 / 2 * 100%),
+        '3x1': calc(1 / 3 * 100%),
+        '3x2': calc(2 / 3 * 100%),
+        '4x1': calc(1 / 4 * 100%),
+        '4x3': calc(3 / 4 * 100%),
+        '16x9': calc(9 / 16 * 100%),
+        '21x9': calc(9 / 21 * 100%),
+    );
+    [class*='foxui-ratio-'] {
+        position: relative;
+        width: 100%;
+
+        &::before {
+            content: '';
+            display: block;
+            width: 100%;
+        }
+
+        & > * {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+    @each $key, $value in $ratio-values {
+        .foxui-ratio-#{$key} {
+            &::before {
+                padding-bottom: $value;
+            }
+        }
+    }
+}
+
+@mixin radius() {
+    $radius-values: (
+        zero: 0,
+        xs: 2px,
+        sm: 4px,
+        md: 6px,
+        lg: 8px,
+        xl: 16px,
+        xxl: 32px,
+        xxxl: 64px,
+        pill: 800px,
+        circle: 100%,
+    );
+    @each $key, $value in $radius-values {
+        .foxui-radius-#{$key} {
+            border-radius: $value !important;
+        }
+    }
+}

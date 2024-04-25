@@ -1,6 +1,6 @@
 {
   "name": "foxui",
-  "version": "1.4.6",
+  "version": "1.4.8",
   "description": "FOXUI前端框架（简称：FOXUI）是一套免费开源的 Web UI 解决方案，提供了丰富的UI组件和实用的工具，可以帮助开发者更快速地构建Web应用程序。",
   "main": "dist/js/foxui.js",
   "scripts": {
