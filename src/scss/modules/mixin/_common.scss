@@ -1,3 +1,12 @@
+/*
+ * @Descripttion : QianFox让数字化营销更简单
+ * @Author       : QianFox Team
+ * @Date         : 2024-03-05 15:07:52
+ * @Version      : V1.24
+ * @Copyright    : ©2021-现在 贵州黔狐科技股份有限公司 版权所有
+ * @LastEditors  : QianFox Team
+ * @LastEditTime : 2024-04-25 15:13:22
+ */
 @mixin fontSize($size) {
     $font-size-values: (
         1: 2.5rem,
@@ -351,13 +360,13 @@
 @mixin radius() {
     $radius-values: (
         zero: 0,
-        xs: 2px,
-        sm: 4px,
-        md: 6px,
-        lg: 8px,
+        xs: 4px,
+        sm: 6px,
+        md: 8px,
+        lg: 12px,
         xl: 16px,
         xxl: 32px,
-        xxxl: 64px,
+        xxxl: 48px,
         pill: 800px,
         circle: 100%,
     );
