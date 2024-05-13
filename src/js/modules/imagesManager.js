@@ -3,7 +3,7 @@
  * @Author       : QianFox Team
  * @Date         : 2022-03-21 09:27:02
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2024-01-12 14:41:17
+ * @LastEditTime : 2024-05-13 10:25:49
  */
 
 import { Manager } from './manager';
@@ -152,7 +152,7 @@ ImagesManager.prototype._rightPartHtml = function (imgList) {
         '<i class="foxui-icon-jiahao-o"></i>',
         '<span>添加图片</span>',
         '</button>',
-        `<span class="info">${this.limitSize ? '大小不要超过' + this.limitSize + 'M' : ''}</span>`,
+        `<span class="info">${this.limitSize || this.limitSize === 0 ? '大小不要超过' + this.limitSize + 'M' : ''}</span>`,
         '</div>',
         '<div class="search-input">',
         '<div class="foxui-picker foxui-date-picker search-start-date">',
@@ -503,6 +503,8 @@ ImagesManager.prototype._bindGroupHandle = function () {
             // 切换组
             $($items).filter('.is-active').removeClass('is-active');
             $(this).addClass('is-active');
+            // 重置页码
+            that.localPagination.currentPage = 1;
             // 摸拟接收数据
             loading({
                 el: `.${that.className}`,
