@@ -5,7 +5,7 @@
  * @Version      : V1.08
  * @Copyright    : ©2021-现在 贵州黔狐科技股份有限公司 版权所有
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2024-03-05 10:52:55
+ * @LastEditTime : 2024-07-29 10:05:25
  */
 const path = require('path');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -20,7 +20,7 @@ module.exports = {
     output: {
         filename: chunkData => {
             const name = chunkData.chunk.name.replace('Js', '');
-            return `js/${name}.mini.js`;
+            return `js/${name}.min.js`;
         },
         path: path.resolve(__dirname, 'dist'),
         library: 'foxui',
@@ -55,10 +55,10 @@ module.exports = {
         new MiniCssExtractPlugin({
             filename: chunkData => {
                 const name = chunkData.chunk.name.replace('Style', '');
-                return `css/${name}.mini.css`;
+                return `css/${name}.min.css`;
             },
         }),
-        new IgnoreEmitPlugin(/.*Style\.mini\.js$/),
+        new IgnoreEmitPlugin(/.*Style\.min\.js$/),
         new CopyPlugin({
             patterns: [
                 {
