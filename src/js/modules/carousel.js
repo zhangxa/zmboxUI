@@ -4,9 +4,10 @@
  * @Author       : foxui team
  * @Date         : 2022-05-29 21:38:33
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2023-12-12 11:20:00
+ * @LastEditTime : 2024-08-07 09:15:32
  */
 
+import { _typeOf } from './common/utils';
 import { _foxId } from './common/variables';
 import { _isIntNum, _throttle } from './common/utils';
 import { observer } from './common/observer';
@@ -98,12 +99,16 @@ Carousel.prototype._initCarousel = function (el) {
         if ($diyPagination.length > 0) {
             $diyPagination.empty();
             for (let i = 0; i < len; i++) {
-                $diyPagination.append(`<div class="foxui-pagination-indicator${i === 0 ? ' is-active' : ''}"></div>`);
+                $diyPagination.append(
+                    `<div class="foxui-pagination-indicator${i === 0 ? ' is-active' : ''}"></div>`
+                );
             }
         } else {
             $pagination.empty();
             for (let i = 0; i < len; i++) {
-                $pagination.append(`<div class="foxui-pagination-indicator${i === 0 ? ' is-active' : ''}"></div>`);
+                $pagination.append(
+                    `<div class="foxui-pagination-indicator${i === 0 ? ' is-active' : ''}"></div>`
+                );
             }
         }
 
@@ -368,7 +373,9 @@ Carousel.prototype._autoplay = function (el) {
                         index = null;
 
                     let $paginationId = $this.attr('data-pagination'),
-                        $pagination = $paginationId ? $(`#${$paginationId}`) : $this.children(that.PAGINATION),
+                        $pagination = $paginationId
+                            ? $(`#${$paginationId}`)
+                            : $this.children(that.PAGINATION),
                         $indicatorList = $pagination.find(that.INDICATOR),
                         $slideList = $this.find(that.SLIDE),
                         len = $slideList.length,
@@ -417,7 +424,13 @@ Carousel.prototype._autoplay = function (el) {
  * @return {*}
  * @Date: 2022-05-30 15:26:13
  */
-Carousel.prototype._slideSwitch = function ({ $container, $indicator, isActive, isVertical, index }) {
+Carousel.prototype._slideSwitch = function ({
+    $container,
+    $indicator,
+    isActive,
+    isVertical,
+    index,
+}) {
     let $wrapper = $container.children(this.WRAPPER),
         $slide = $wrapper.find(this.SLIDE).eq(index);
 
@@ -446,10 +459,8 @@ Carousel.prototype._slideSwitch = function ({ $container, $indicator, isActive, 
         $slide.addClass('is-active');
 
         // 发布消息
-        observer._publiced('carousel', {
-            index,
-            id: $container.attr('id') ? $container.attr('id') : '',
-        });
+        let subid = $container.attr('data-subid');
+        if (subid) observer._publiced('custom', index, subid, 'change');
     }
 };
 
@@ -474,10 +485,8 @@ Carousel.prototype._fadeSwitch = function ({ $container, $indicator, isActive, i
         $indicator.addClass('is-active');
 
         // 发布消息
-        observer._publiced('carousel', {
-            index,
-            id: $container.attr('id') ? $container.attr('id') : '',
-        });
+        let subid = $container.attr('data-subid');
+        if (subid) observer._publiced('custom', index, subid, 'change');
     }
 };
 
@@ -525,23 +534,26 @@ Carousel.prototype._bindResize = function () {
 };
 
 /**
- * @description: 添加订阅者
+ * @description: 添加订阅者 --> 改变时
+ * @param {*} subid
  * @param {*} callback
  * @return {*}
  * @Date: 2022-05-31 19:35:08
  */
-Carousel.prototype.$on = function (callback) {
-    observer._subscribe('carousel', callback);
+Carousel.prototype.onChange = function (subid, callback) {
+    if (subid && _typeOf(callback) === 'function') {
+        observer._subscribe('custom', callback, subid, 'change');
+    }
 };
 
 /**
- * @description: 取消订阅
- * @param {*} callback
+ * @description: 取消订阅 --> 改变时
+ * @param {*} subid
  * @return {*}
  * @Date: 2022-05-31 19:35:11
  */
-Carousel.prototype.$off = function (callback) {
-    observer._unsubscribe('carousel', callback);
+Carousel.prototype.unChange = function (subid) {
+    if (subid) observer._unsubscribe('custom', null, subid, 'change');
 };
 
 let carousel = new Carousel();

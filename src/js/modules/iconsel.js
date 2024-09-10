@@ -4,14 +4,16 @@
  * @Date         : 2022-12-21 22:53:18
  * @version      : V1.08
  * @copyright    : ©2021-现在 贵州黔狐科技股份有限公司 版权所有
- * @LastEditTime : 2024-01-30 15:45:21
+ * @LastEditTime : 2024-08-07 09:17:46
  */
 
+import { _typeOf } from './common/utils';
 import { observer } from './common/observer';
 import { dialog } from './dialog';
 
 function Iconsel() {
     // class 类
+    this.CONTAINER = '.foxui-iconsel';
     this.HANDLE = '.foxui-iconsel-handle';
     this.ICON = '.foxui-iconsel-dialog .icon-item';
     this.CLOSE = '.foxui-iconsel-dialog .foxui-dialog__header-close .foxui-icon-guanbi-o';
@@ -25,7 +27,8 @@ function Iconsel() {
     this.width = '1000px';
     this.marginTop = '10vh';
     // 数据
-    this.title = '<span>图标选择器</span><span style="font-size: 14px; margin-left: 20px; color: #909090;">提示：为保证页面样式统一性，尽量选择同一套图标</span>';
+    this.title =
+        '<span>图标选择器</span><span style="font-size: 14px; margin-left: 20px; color: #909090;">提示：为保证页面样式统一性，尽量选择同一套图标</span>';
     this.className = 'foxui-iconsel-dialog';
     this.fontClass = '';
     this.dataList = [
@@ -379,18 +382,36 @@ Iconsel.prototype._bindConfirm = function () {
         let $icon = $(this).find('i');
         if ($icon.length > 0) {
             let iconClass = $icon.attr('class');
-            $(that.target).find(that.TARGETICONCONTAINER).empty().append(`<i class='${iconClass}'></i>`);
-            $(that.target).closest('.foxui-iconsel-handle').find('.foxui-iconsel-input').val(iconClass);
+            $(that.target)
+                .find(that.TARGETICONCONTAINER)
+                .empty()
+                .append(`<i class='${iconClass}'></i>`);
+            $(that.target)
+                .closest('.foxui-iconsel-handle')
+                .find('.foxui-iconsel-input')
+                .val(iconClass);
             $(that.CLOSE).click();
             // 发布消息
-            observer._publiced('iconsel', { target: that.target, iconClass: iconClass });
+            let subid = $(that.target).closest(that.CONTAINER).attr('data-subid');
+            if (subid)
+                observer._publiced(
+                    'custom',
+                    { type: 'font', iconClass: iconClass },
+                    subid,
+                    'change'
+                );
         } else {
             let url = $(this).find('img').attr('src');
-            $(that.target).find(that.TARGETICONCONTAINER).empty().append(`<div class='img-icon'><img src='${url}'/></div>`);
+            $(that.target)
+                .find(that.TARGETICONCONTAINER)
+                .empty()
+                .append(`<div class='img-icon'><img src='${url}'/></div>`);
             $(that.target).closest('.foxui-iconsel-handle').find('.foxui-iconsel-input').val(url);
             $(that.CLOSE).click();
             // 发布消息
-            observer._publiced('iconsel', { target: that.target, iconUrl: url });
+            let subid = $(that.target).closest(that.CONTAINER).attr('data-subid');
+            if (subid)
+                observer._publiced('custom', { type: 'image', iconUrl: url }, subid, 'change');
         }
     });
 };
@@ -410,7 +431,9 @@ Iconsel.prototype._bindMouseoutIcon = function () {
 Iconsel.prototype._bindMouseoverDelete = function () {
     $(document).on('mouseover', this.TARGETDELETE, function () {
         let $this = $(this),
-            len = $this.closest('.foxui-iconsel-handle').find('.foxui-iconsel-show i, .foxui-iconsel-show .img-icon').length;
+            len = $this
+                .closest('.foxui-iconsel-handle')
+                .find('.foxui-iconsel-show i, .foxui-iconsel-show .img-icon').length;
         if (len > 0) {
             $this.closest('.foxui-iconsel-handle').find('.foxui-iconsel-input').val('');
             $this.css('opacity', 1);
@@ -477,21 +500,38 @@ Iconsel.prototype._contentHtml = function () {
 };
 
 Iconsel.prototype._leftPartHtml = function () {
-    return ['<div class="group-content">', '<ul class="group-list">', `${this._groupListHtml()}`, '</ul>', '</div>'].join('');
+    return [
+        '<div class="group-content">',
+        '<ul class="group-list">',
+        `${this._groupListHtml()}`,
+        '</ul>',
+        '</div>',
+    ].join('');
 };
 
 Iconsel.prototype._groupListHtml = function () {
     let htmlArr = [];
     this.dataList.forEach((item, idx) => {
         htmlArr.push(
-            [`<li class="group-item${idx === 0 ? ' is-active' : ''}">`, `<span class="foxui-ellipsis">${item.groupName}</span>`, `<strong>${item.iconList.length}</strong>`, '</li>'].join('')
+            [
+                `<li class="group-item${idx === 0 ? ' is-active' : ''}">`,
+                `<span class="foxui-ellipsis">${item.groupName}</span>`,
+                `<strong>${item.iconList.length}</strong>`,
+                '</li>',
+            ].join('')
         );
     });
     return htmlArr.join('');
 };
 
 Iconsel.prototype._rightPartHtml = function () {
-    return ['<div class="icons-content">', '<div class="foxui-row foxui-gutter-0">', `${this._iconListHtml()}`, '</div>', '</div>'].join('');
+    return [
+        '<div class="icons-content">',
+        '<div class="foxui-row foxui-gutter-0">',
+        `${this._iconListHtml()}`,
+        '</div>',
+        '</div>',
+    ].join('');
 };
 
 Iconsel.prototype._iconListHtml = function (index) {
@@ -550,23 +590,26 @@ Iconsel.prototype._iconListHtml = function (index) {
 };
 
 /**
- * @description: 添加订阅者
+ * @description: 添加订阅者 --> 改变时
+ * @param {*} subid
  * @param {*} callback
  * @return {*}
  * @Date: 2022-12-22 17:15:25
  */
-Iconsel.prototype.$on = function (callback) {
-    observer._subscribe('iconsel', callback);
+Iconsel.prototype.onChange = function (subid, callback) {
+    if (subid && _typeOf(callback) === 'function') {
+        observer._subscribe('custom', callback, subid, 'change');
+    }
 };
 
 /**
- * @description: 取消订阅
- * @param {*} callback
+ * @description: 取消订阅 --> 改变时
+ * @param {*} subid
  * @return {*}
  * @Date: 2022-12-22 17:15:38
  */
-Iconsel.prototype.$off = function (callback) {
-    observer._unsubscribe('iconsel', callback);
+Iconsel.prototype.unChange = function (subid) {
+    if (subid) observer._unsubscribe('custom', null, subid, 'change');
 };
 
 /**

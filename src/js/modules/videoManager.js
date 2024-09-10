@@ -3,9 +3,10 @@
  * @Author       : QianFox Team
  * @Date         : 2022-04-22 15:42:26
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2024-01-12 15:37:00
+ * @LastEditTime : 2024-08-07 09:27:33
  */
 
+import { _typeOf } from './common/utils';
 import { Manager } from './manager';
 import { observer } from './common/observer';
 import { pagination } from './pagination';
@@ -99,7 +100,9 @@ VideoManager.prototype._chooseVideoHtml = function () {
         '<div class="search-input">',
         '<div class="foxui-picker foxui-date-picker search-start-date">',
         '<div class="foxui-picker-handle foxui-input-prefix">',
-        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${this.startDate || ''}" />`,
+        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${
+            this.startDate || ''
+        }" />`,
         '<i class="foxui-icon-rili-o foxui-prefix-icon"></i>',
         '<i class="foxui-icon-cuowu-o foxui-suffix-icon foxui-suffix-clear"></i>',
         '</div>',
@@ -107,7 +110,9 @@ VideoManager.prototype._chooseVideoHtml = function () {
         '<div class="horizontal-line"></div>',
         '<div class="foxui-picker foxui-date-picker search-end-date">',
         '<div class="foxui-picker-handle foxui-input-prefix">',
-        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${this.endDate || ''}" />`,
+        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${
+            this.endDate || ''
+        }" />`,
         '<i class="foxui-icon-rili-o foxui-prefix-icon"></i>',
         '<i class="foxui-icon-cuowu-o foxui-suffix-icon foxui-suffix-clear"></i>',
         '</div>',
@@ -137,7 +142,9 @@ VideoManager.prototype._webVideoHtml = function () {
         '<div class="video-header">',
         '<div class="foxui-input-group">',
         '<label>视频地址：</label>',
-        `<input class="foxui-size-small" placeholder="请在此处粘贴视频地址" value="${this.webUrl || ''}" />`,
+        `<input class="foxui-size-small" placeholder="请在此处粘贴视频地址" value="${
+            this.webUrl || ''
+        }" />`,
         '<button class="foxui-size-small foxui-solid-primary preview">预览</button>',
         '</div>',
         '<p>视频仅支持mp4格式，粘贴视频地址后点击预览铵钮可观看视频</p>',
@@ -160,7 +167,9 @@ VideoManager.prototype._videoListHtml = function () {
         htmlArr.push(
             [
                 '<div class="column-5">',
-                `<div class="video" data-src="${item.videoSrc}" data-id="${item.id}" data-title="${item.name ? item.name.split('.')[0] : ''}">`,
+                `<div class="video" data-src="${item.videoSrc}" data-id="${item.id}" data-title="${
+                    item.name ? item.name.split('.')[0] : ''
+                }">`,
                 `<img src="${item.imgSrc}"/>`,
                 '<i class="foxui-icon-cuowu-f"></i>',
                 `<span class="duration">${item.duration || ''}</span>`,
@@ -436,7 +445,11 @@ VideoManager.prototype._bindPreviewVideo = function () {
         let $this = $(this),
             videoUrl = $this.siblings('input').val();
         if (_verificationUrl(videoUrl)) {
-            $this.closest(that.CONTAINER).find('.video-preview').empty().append(`<video src="${videoUrl}" controls="controls"></video>`);
+            $this
+                .closest(that.CONTAINER)
+                .find('.video-preview')
+                .empty()
+                .append(`<video src="${videoUrl}" controls="controls"></video>`);
         } else {
             message({
                 text: '请先填入正确的视频地址',
@@ -456,7 +469,7 @@ VideoManager.prototype._confirm = function (callback) {
     // 判断是选择视频，还是网络视频
     if (this.tabsIndex < 1) {
         if (this.choosedUrl) {
-            // 发布消息
+            // 发布消息(内部)
             observer._publiced('videosManager', {
                 choosedUrl: this.choosedUrl,
                 choosedId: this.choosedId,
@@ -465,6 +478,21 @@ VideoManager.prototype._confirm = function (callback) {
                 choosedDuration: this.choosedDuration,
                 target: this.target,
             });
+            // 发布消息
+            let subid = $(this.target).closest('[data-subid]').attr('data-subid');
+            if (subid)
+                observer._publiced(
+                    'custom',
+                    {
+                        choosedUrl: this.choosedUrl,
+                        choosedId: this.choosedId,
+                        choosedTitle: this.choosedTitle,
+                        choosedImgUrl: this.choosedImgUrl,
+                        choosedDuration: this.choosedDuration,
+                    },
+                    subid,
+                    'confirm'
+                );
             // 修复第二次打开时，数据还存在
             this.choosedUrl = '';
             this.choosedId = '';
@@ -482,8 +510,11 @@ VideoManager.prototype._confirm = function (callback) {
     } else {
         let webUrl = $(this.WEBURL_INPUT).val();
         if (_verificationUrl(webUrl)) {
-            // 发布消息
+            // 发布消息(内部)
             observer._publiced('videosManager', { choosedUrl: webUrl, target: this.target });
+            // 发布消息
+            let subid = $(this.target).closest('[data-subid]').attr('data-subid');
+            if (subid) observer._publiced('custom', { choosedUrl: webUrl }, subid, 'confirm');
             // 关闭对话框
             callback();
         } else {
@@ -521,7 +552,15 @@ VideoManager.prototype._ajax = function (data, event) {
                 // 判断是不是初始化
                 if (event === 'init') {
                     if (res.code === 1) {
-                        const { videoList, currentPage, startDate, endDate, pageSize, total, limitSize } = res.data;
+                        const {
+                            videoList,
+                            currentPage,
+                            startDate,
+                            endDate,
+                            pageSize,
+                            total,
+                            limitSize,
+                        } = res.data;
                         videoList && videoList.length > 0 && (that.videoList = videoList);
                         currentPage && (that.currentPage = currentPage);
                         pageSize && (that.paginationOption.pageSize = pageSize);
@@ -609,23 +648,46 @@ VideoManager.prototype._update = function (data) {
 };
 
 /**
- * @description: 添加订阅者
+ * @description: 添加订阅者(内部)
  * @param {*} callback
  * @return {*}
  * @Date: 2022-04-22 17:15:02
  */
-VideoManager.prototype.$on = function (callback) {
+VideoManager.prototype._onConfirm = function (callback) {
     observer._subscribe('videosManager', callback);
 };
 
 /**
- * @description: 取消订阅
+ * @description: 添加订阅者
+ * @param {*} subid
+ * @param {*} callback
+ * @return {*}
+ * @Date: 2024-08-06 17:35:29
+ */
+VideoManager.prototype.onConfirm = function (subid, callback) {
+    if (subid && _typeOf(callback) === 'function') {
+        observer._subscribe('custom', callback, subid, 'confirm');
+    }
+};
+
+/**
+ * @description: 取消订阅(内部)
  * @param {*} callback
  * @return {*}
  * @Date: 2022-04-22 17:15:47
  */
-VideoManager.prototype.$off = function (callback) {
+VideoManager.prototype._unConfirm = function (callback) {
     observer._unsubscribe('videosManager', callback);
+};
+
+/**
+ * @description: 取消订阅
+ * @param {*} subid
+ * @return {*}
+ * @Date: 2024-08-06 17:34:10
+ */
+VideoManager.prototype.unConfirm = function (subid) {
+    if (subid) observer._unsubscribe('custom', null, subid, 'confirm');
 };
 
 VideoManager.prototype.init = function ({ paginationOption, url }) {

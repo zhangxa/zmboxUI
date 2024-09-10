@@ -3,7 +3,7 @@
  * @Author       : QianFox Team
  * @Date         : 2022-03-21 09:15:18
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2024-01-12 11:00:59
+ * @LastEditTime : 2024-08-07 09:22:21
  */
 
 import { dialog } from './dialog';
@@ -89,7 +89,15 @@ Manager.prototype._updateTab = function ({ index, id }) {
  * @Date: 2024-01-12 09:44:26
  */
 Manager.prototype._addProgress = function (text) {
-    let htmlArr = ['<div class="manager-progress">', '<div class="progress-chart">', '</div>', '<div class="progress-text foxui-mt-10">', `<p>${text || '文件'}上传中...</p>`, '</div>', '</div>'];
+    let htmlArr = [
+        '<div class="manager-progress">',
+        '<div class="progress-chart">',
+        '</div>',
+        '<div class="progress-text foxui-mt-10">',
+        `<p>${text || '文件'}上传中...</p>`,
+        '</div>',
+        '</div>',
+    ];
     $(`.${this.className}`).append(htmlArr.join(''));
 
     this.progress = progress({
@@ -116,7 +124,7 @@ Manager.prototype._removeProgress = function () {
  * @Date: 2022-04-18 17:07:40
  */
 Manager.prototype._addCustomer = function () {
-    tabs.$on(this._updateTab.bind(this));
+    tabs._onChange(this._updateTab.bind(this));
 };
 
 export { Manager };

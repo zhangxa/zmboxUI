@@ -101,17 +101,19 @@
 
             &.multiple {
                 padding-right: 40px;
+
+                &.is-active {
+                    &::after {
+                        content: '\e7c9';
+                        font-family: 'foxuifont';
+                        position: absolute;
+                        right: 10px;
+                    }
+                }
             }
 
             &.is-active {
                 color: $--color-primary;
-
-                &::after {
-                    content: '\e7c9';
-                    font-family: 'foxuifont';
-                    position: absolute;
-                    right: 10px;
-                }
             }
         }
     }

@@ -1,9 +1,9 @@
 /*
  * @Descripttion : popper 构造函数 (子集：dropdown, select, picker, color)
- * @Author       : QianFox Team
+ * @Author       : liuzhifang
  * @Date         : 2022-02-18 15:58:06
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2022-06-01 09:56:48
+ * @LastEditTime : 2024-08-08 17:56:38
  */
 
 import { _throttle } from './common/utils';
@@ -67,8 +67,11 @@ Popper.prototype = {
             // 如果是 select 需填入 input 中
             let isSelect = $(this).is('.foxui-select-item');
             if (isSelect) {
-                $handle.find('input').val($(this).text());
+                $handle.find('input').val($(this).text().trim());
                 $handle.find('input').attr('data-id', $(this).attr('data-id'));
+                // 添加当前项的 class
+                $(this).siblings('.is-active').removeClass('is-active');
+                $(this).addClass('is-active');
             }
         });
     },
@@ -162,7 +165,8 @@ Popper.prototype = {
             this.xPlacement[1] = 'left';
             $menu.css('left', 0);
         } else {
-            this.left = parseInt(targetLeft) - parseInt(menuWidth) - 24 + parseInt(targetWidth) + 'px';
+            this.left =
+                parseInt(targetLeft) - parseInt(menuWidth) - 24 + parseInt(targetWidth) + 'px';
             this.xPlacement[1] = 'right';
             $menu.css('left', targetWidth - menuWidth + 'px');
         }

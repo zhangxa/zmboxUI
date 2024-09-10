@@ -3,7 +3,7 @@
  * @Author       : QianFox Team
  * @Date         : 2022-09-13 10:37:12
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2024-01-12 15:47:25
+ * @LastEditTime : 2024-08-07 09:28:22
  */
 
 import { videoManager } from './videoManager';
@@ -133,7 +133,14 @@ VideoSort.prototype._bindPlay = function () {
  * @return {*}
  * @Date: 2022-09-13 13:54:12
  */
-VideoSort.prototype._updateVideo = function ({ choosedUrl, choosedId, choosedImgUrl, choosedTitle, choosedDuration, target }) {
+VideoSort.prototype._updateVideo = function ({
+    choosedUrl,
+    choosedId,
+    choosedImgUrl,
+    choosedTitle,
+    choosedDuration,
+    target,
+}) {
     // 如果没点击 foxui-videos，则无需更新
     if (!this.$this) {
         return false;
@@ -148,7 +155,9 @@ VideoSort.prototype._updateVideo = function ({ choosedUrl, choosedId, choosedImg
     // 判断是追加还是替换
     let isAppend = $this.hasClass('foxui-videos-handle');
     if (isAppend) {
-        $this.before(this._videoItemHtml(choosedUrl, choosedId, choosedImgUrl, choosedTitle, choosedDuration));
+        $this.before(
+            this._videoItemHtml(choosedUrl, choosedId, choosedImgUrl, choosedTitle, choosedDuration)
+        );
         // 判断图片数量
         this._judgeVideoCount($container);
     } else {
@@ -159,14 +168,22 @@ VideoSort.prototype._updateVideo = function ({ choosedUrl, choosedId, choosedImg
     this.$this = null;
 };
 
-VideoSort.prototype._videoItemHtml = function (choosedUrl, choosedId, choosedImgUrl, choosedTitle, choosedDuration) {
+VideoSort.prototype._videoItemHtml = function (
+    choosedUrl,
+    choosedId,
+    choosedImgUrl,
+    choosedTitle,
+    choosedDuration
+) {
     let $this = this.$this,
         isDrag = $this.closest(this.CONTAINER).is(this.DRAG);
     if (isDrag) {
         return [
             '<li class="foxui-videos-item foxui-drag-item foxui-animate-fadeInDown">',
             '<div class="content">',
-            `<img data-id="${choosedId || ''}" data-url="${choosedUrl || ''}" src="${choosedImgUrl || ''}" />`,
+            `<img data-id="${choosedId || ''}" data-url="${choosedUrl || ''}" src="${
+                choosedImgUrl || ''
+            }" />`,
             `<span class="duration">${choosedDuration || ''}</span>`,
             '<div class="play foxui-drag-handle">',
             '<i class="foxui-icon-kaishi-f"></i>',
@@ -174,14 +191,18 @@ VideoSort.prototype._videoItemHtml = function (choosedUrl, choosedId, choosedImg
             '<span class="replace">替换</span>',
             '<i class="foxui-icon-cuowu-f delete"></i>',
             '</div>',
-            `<input type="text" class="foxui-videos-title" placeholder="请输入标题" value="${choosedTitle || ''}" />`,
+            `<input type="text" class="foxui-videos-title" placeholder="请输入标题" value="${
+                choosedTitle || ''
+            }" />`,
             '</li>',
         ].join('');
     } else {
         return [
             '<li class="foxui-videos-item foxui-animate-fadeInDown">',
             '<div class="content">',
-            `<img data-id="${choosedId || ''}" data-url="${choosedUrl || ''}" src="${choosedImgUrl || ''}" />`,
+            `<img data-id="${choosedId || ''}" data-url="${choosedUrl || ''}" src="${
+                choosedImgUrl || ''
+            }" />`,
             `<span class="duration">${choosedDuration || ''}</span>`,
             '<div class="play">',
             '<i class="foxui-icon-kaishi-f"></i>',
@@ -189,14 +210,22 @@ VideoSort.prototype._videoItemHtml = function (choosedUrl, choosedId, choosedImg
             '<span class="replace">替换</span>',
             '<i class="foxui-icon-cuowu-f delete"></i>',
             '</div>',
-            `<input type="text" class="foxui-videos-title" placeholder="请输入标题" value="${choosedTitle || ''}" />`,
+            `<input type="text" class="foxui-videos-title" placeholder="请输入标题" value="${
+                choosedTitle || ''
+            }" />`,
             '</li>',
         ].join('');
     }
 };
 
 VideoSort.prototype._playHtml = function (videoUrl) {
-    return ['<div class="foxui-videos-play__container">', '<video controls autoplay>', `<source src="${videoUrl}" type="video/mp4">`, '</video>', '</div>'].join('');
+    return [
+        '<div class="foxui-videos-play__container">',
+        '<video controls autoplay>',
+        `<source src="${videoUrl}" type="video/mp4">`,
+        '</video>',
+        '</div>',
+    ].join('');
 };
 
 /**
@@ -205,7 +234,7 @@ VideoSort.prototype._playHtml = function (videoUrl) {
  * @Date: 2022-09-13 11:29:13
  */
 VideoSort.prototype._addCustomer = function () {
-    videoManager.$on(this._updateVideo.bind(this));
+    videoManager._onConfirm(this._updateVideo.bind(this));
 };
 
 let videoSort = new VideoSort();

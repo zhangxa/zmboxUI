@@ -2,10 +2,11 @@
  * @Descripttion : tabs
  * @Author       : QianFox Team
  * @Date         : 2022-04-14 17:44:31
- * @LastEditors  : Please set LastEditors
- * @LastEditTime : 2023-04-25 14:31:06
+ * @LastEditors  : QianFox Team
+ * @LastEditTime : 2024-08-07 09:26:52
  */
 
+import { _typeOf } from './common/utils';
 import { observer } from './common/observer';
 
 function Tabs() {
@@ -117,7 +118,9 @@ Tabs.prototype._setBar = function ($container) {
             transform: 'translateX(' + barCountX + 'px)',
         });
     } else {
-        $header.append(`<div class="foxui-tabs__active-bar" style="width:${barCountWidth}px; transform:translateX(${barCountX}px)"></div>`);
+        $header.append(
+            `<div class="foxui-tabs__active-bar" style="width:${barCountWidth}px; transform:translateX(${barCountX}px)"></div>`
+        );
     }
 };
 
@@ -141,30 +144,59 @@ Tabs.prototype._bindToggleTab = function () {
             $this.addClass('is-active');
             // 设置 pane 显示、 bar 位置 (必须放下面，否则切换后显示内容与bar位置不对)
             that.init($container);
+            // 发布消息(内部)
+            observer._publiced('tabs', {
+                index,
+                id: $container.attr('id') ? $container.attr('id') : '',
+            });
             // 发布消息
-            observer._publiced('tabs', { index, id: $container.attr('id') ? $container.attr('id') : '' });
+            let subid = $(this).closest(that.TABS).attr('data-subid');
+            if (subid) observer._publiced('custom', index, subid, 'change');
         }
     });
 };
 
 /**
- * @description: 添加订阅者
+ * @description: 添加订阅者(内部) --> 改变时
  * @param {*} callback
  * @return {*}
  * @Date: 2022-04-18 14:52:28
  */
-Tabs.prototype.$on = function (callback) {
+Tabs.prototype._onChange = function (callback) {
     observer._subscribe('tabs', callback);
 };
 
 /**
- * @description: 取消订阅
+ * @description: 添加订阅者 --> 改变时
+ * @param {*} subid
+ * @param {*} callback
+ * @return {*}
+ * @Date: 2024-08-06 16:37:35
+ */
+Tabs.prototype.onChange = function (subid, callback) {
+    if (subid && _typeOf(callback) === 'function') {
+        observer._subscribe('custom', callback, subid, 'change');
+    }
+};
+
+/**
+ * @description: 取消订阅(内部) --> 改变时
  * @param {*} callback
  * @return {*}
  * @Date: 2022-04-18 14:54:43
  */
-Tabs.prototype.$off = function (callback) {
+Tabs.prototype._unChange = function (callback) {
     observer._unsubscribe('tabs', callback);
+};
+
+/**
+ * @description: 取消订阅 --> 改变时
+ * @param {*} subid
+ * @return {*}
+ * @Date: 2024-08-06 16:37:08
+ */
+Tabs.prototype.unChange = function (subid) {
+    if (subid) observer._unsubscribe('custom', null, subid, 'change');
 };
 
 let tabs = new Tabs();

@@ -3,11 +3,16 @@
  * @Author       : QianFox Team
  * @Date         : 2022-03-21 09:27:02
  * @LastEditors  : QianFox Team
- * @LastEditTime : 2024-05-13 10:25:49
+ * @LastEditTime : 2024-08-08 15:52:27
  */
 
+import { _typeOf } from './common/utils';
 import { Manager } from './manager';
-import { _verificationIsObject, _verificationUrl, _verificationCallback } from './common/verification';
+import {
+    _verificationIsObject,
+    _verificationUrl,
+    _verificationCallback,
+} from './common/verification';
 import { observer } from './common/observer';
 import { pagination } from './pagination';
 import { message } from './message';
@@ -37,7 +42,7 @@ function ImagesManager() {
     this.LOCAL_RIGHT_PART = '.foxui-images-manager__local .right-part';
     // 数据
     this.groupList = []; // 分组列表：{ groupId: 2, title: '默认分组', type: 'system', count: 125, , state: false}, // type：1、all， 2、system， 3、custom
-    this.localImgList = []; // 本地图片：[{ id: 2, url: 'http://cp.QianFox Team.com/images/idphoto/idphoto02.jpg', name: 'idphoto02.jpg' }]
+    this.localImgList = []; // 本地图片：[{ id: 2, url: 'http://cp.liuzhifang.com/images/idphoto/idphoto02.jpg', name: 'idphoto02.jpg' }]
     this.paginationOption = {
         type: 'solid',
         size: 'small',
@@ -85,7 +90,9 @@ ImagesManager.prototype._contentHtml = function () {
         `<span class="stamped-info">已${this.isStamped ? '开启' : '关闭'}图片水印</span>`,
         '</div>',
         `<div class="stamped-switch foxui-switch${this.isStamped ? ' is-checked' : ''}">`,
-        `<input type="checkbox" class="foxui-switch-input" checked="${this.isStamped ? true : false}"/>`,
+        `<input type="checkbox" class="foxui-switch-input" checked="${
+            this.isStamped ? true : false
+        }"/>`,
         '<span class="foxui-switch-core"></span>',
         '</div>',
         '</div>',
@@ -120,7 +127,9 @@ ImagesManager.prototype._extractHtml = function () {
         '<label>图片地址：</label>',
         `<input class="foxui-size-small" placeholder="请在此处粘贴图片地址" value="" />`,
         '</div>',
-        `<p>需要http://......${this.limitSize ? '大小不要超过' + this.limitSize + 'M' : ''}，支持图片类型gif，jpg，png</p>`,
+        `<p>需要http://......${
+            this.limitSize ? '大小不要超过' + this.limitSize + 'M' : ''
+        }，支持图片类型gif，jpg，png</p>`,
         '</div>',
         '</div>',
         '</div>',
@@ -152,12 +161,16 @@ ImagesManager.prototype._rightPartHtml = function (imgList) {
         '<i class="foxui-icon-jiahao-o"></i>',
         '<span>添加图片</span>',
         '</button>',
-        `<span class="info">${this.limitSize || this.limitSize === 0 ? '大小不要超过' + this.limitSize + 'M' : ''}</span>`,
+        `<span class="info">${
+            this.limitSize || this.limitSize === 0 ? '大小不要超过' + this.limitSize + 'M' : ''
+        }</span>`,
         '</div>',
         '<div class="search-input">',
         '<div class="foxui-picker foxui-date-picker search-start-date">',
         '<div class="foxui-picker-handle foxui-input-prefix">',
-        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${this.localPagination.startDate || ''}" />`,
+        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${
+            this.localPagination.startDate || ''
+        }" />`,
         '<i class="foxui-icon-rili-o foxui-prefix-icon"></i>',
         '<i class="foxui-icon-cuowu-o foxui-suffix-icon foxui-suffix-clear"></i>',
         '</div>',
@@ -165,7 +178,9 @@ ImagesManager.prototype._rightPartHtml = function (imgList) {
         '<div class="horizontal-line"></div>',
         '<div class="foxui-picker foxui-date-picker search-end-date">',
         '<div class="foxui-picker-handle foxui-input-prefix">',
-        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${this.localPagination.endDate || ''}" />`,
+        `<input class="foxui-size-small" readonly="readonly" placeholder="请选择日期" value="${
+            this.localPagination.endDate || ''
+        }" />`,
         '<i class="foxui-icon-rili-o foxui-prefix-icon"></i>',
         '<i class="foxui-icon-cuowu-o foxui-suffix-icon foxui-suffix-clear"></i>',
         '</div>',
@@ -192,10 +207,16 @@ ImagesManager.prototype._groupListHtml = function () {
     let groupHtmlArr = [];
     this.groupList.forEach(item => {
         let itemHtml = [
-            `<li class="group-item ${item.type} ${item.state ? 'is-active' : ''}" data-id="${item.groupId}">`,
+            `<li class="group-item ${item.type} ${item.state ? 'is-active' : ''}" data-id="${
+                item.groupId
+            }">`,
             `<div class="title">${item.title || ''}</div>`,
             `<div class="count">${item.count || ''}</div>`,
-            `${item.type === 'custom' ? '<div class="modify-btn"><span class="modify">编辑</span><b>|</b><span class="delete">删除</span></div>' : ''}`,
+            `${
+                item.type === 'custom'
+                    ? '<div class="modify-btn"><span class="modify">编辑</span><b>|</b><span class="delete">删除</span></div>'
+                    : ''
+            }`,
             '</li>',
         ].join('');
         groupHtmlArr.push(itemHtml);
@@ -298,18 +319,34 @@ ImagesManager.prototype._bindMouseForImg = function () {
         if (isActive) {
             $this.removeClass('is-active');
             $this.find('i, .size').fadeIn(100);
+
+            // 保存选中的图片 (保存选中的图片有先后顺序) -> 删除
+            let imgId = $this.find('img').attr('data-id'),
+                imgUrl = $this.find('img').attr('src');
+            if (imgId) {
+                that.choosedList = that.choosedList.filter(item => item.id !== imgId);
+            } else {
+                that.choosedList = that.choosedList.filter(item => item.url !== imgUrl);
+            }
         } else {
             $this.addClass('is-active');
             $this.find('i, .size').fadeOut(100);
+
+            // 保存选中的图片 保存选中的图片 (保存选中的图片有先后顺序) -> 添加
+            that.choosedList.push({
+                id: $this.find('img').attr('data-id'),
+                url: $this.find('img').attr('src'),
+            });
         }
+        
         // 保存选中的图片
-        $container.find('.image-list .image.is-active').each(function () {
-            const $img = $(this).find('img'),
-                id = $img.attr('data-id'),
-                url = $img.attr('src');
-            choosedList.push({ id, url });
-        });
-        that.choosedList = choosedList;
+        // $container.find('.image-list .image.is-active').each(function () {
+        //     const $img = $(this).find('img'),
+        //         id = $img.attr('data-id'),
+        //         url = $img.attr('src');
+        //     choosedList.push({ id, url });
+        // });
+        // that.choosedList = choosedList;
     });
 };
 
@@ -708,7 +745,17 @@ ImagesManager.prototype._toggleStamped = function (el) {
     }
 };
 
-ImagesManager.prototype._uploadData = function ({ handle, deleteId, files, groupId, groupName, startDate, endDate, extractUrl, isStamped }) {
+ImagesManager.prototype._uploadData = function ({
+    handle,
+    deleteId,
+    files,
+    groupId,
+    groupName,
+    startDate,
+    endDate,
+    extractUrl,
+    isStamped,
+}) {
     let type = this._changeType(this.tabsIndex),
         uploadData = {
             handle,
@@ -769,11 +816,14 @@ ImagesManager.prototype._confirm = function (callback) {
     if (this.tabsIndex < 1) {
         // 判断是否已选择图片
         if (this.choosedList.length > 0) {
-            // 发布消息
+            // 发布消息(内部)
             observer._publiced('imagesManager', {
                 choosedList: this.choosedList,
                 target: this.target,
             });
+            // 发布消息
+            let subid = $(this.target).closest('[data-subid]').attr('data-subid');
+            if (subid) observer._publiced('custom', this.choosedList, subid, 'confirm');
             // 修复第二次打开时，数据还存在
             this.choosedList = [];
             // 关闭对话框
@@ -819,7 +869,17 @@ ImagesManager.prototype._confirm = function (callback) {
 ImagesManager.prototype._update = function (data) {
     let $groupList = $(this.GROUP_LIST),
         $localRightPart = $(this.LOCAL_RIGHT_PART);
-    const { type, currentPage, total, pageSize, startDate, endDate, groupList, imgList, isStamped } = data;
+    const {
+        type,
+        currentPage,
+        total,
+        pageSize,
+        startDate,
+        endDate,
+        groupList,
+        imgList,
+        isStamped,
+    } = data;
 
     if (type === 'local') {
         this.groupList = groupList;
@@ -834,11 +894,14 @@ ImagesManager.prototype._update = function (data) {
         this._addPagination(type);
     } else {
         const { id, extractedUrl } = data;
-        // 发布消息
+        // 发布消息(内部)
         observer._publiced('imagesManager', {
             choosedList: [{ id, url: extractedUrl }],
             target: this.target,
         });
+        // 发布消息
+        let subid = $(this.target).closest('[data-subid]').attr('data-subid');
+        if (subid) observer._publiced('custom', [{ id, url: extractedUrl }], subid, 'confirm');
     }
 };
 
@@ -885,7 +948,8 @@ ImagesManager.prototype._ajax = function (data, event) {
                 // 判断是不是初始化，切换开启/关闭图片水印
                 if (event === 'init') {
                     if (res.code === 1) {
-                        const { groupList, localImgList, localPagination, isStamped, limitSize } = res.data;
+                        const { groupList, localImgList, localPagination, isStamped, limitSize } =
+                            res.data;
                         that.groupList = groupList;
                         that.localImgList = localImgList;
                         that.localPagination = localPagination;
@@ -968,23 +1032,46 @@ ImagesManager.prototype._ajax = function (data, event) {
 };
 
 /**
- * @description: 添加订阅者
+ * @description: 添加订阅者(内部) --> 确认时
  * @param {*} callback
  * @return {*}
  * @Date: 2022-04-18 17:19:12
  */
-ImagesManager.prototype.$on = function (callback) {
+ImagesManager.prototype._onConfirm = function (callback) {
     observer._subscribe('imagesManager', callback);
 };
 
 /**
- * @description: 取消订阅
+ * @description: 添加订阅者 --> 确认时
+ * @param {*} subid
+ * @param {*} callback
+ * @return {*}
+ * @Date: 2024-08-06 10:21:40
+ */
+ImagesManager.prototype.onConfirm = function (subid, callback) {
+    if (subid && _typeOf(callback) === 'function') {
+        observer._subscribe('custom', callback, subid, 'confirm');
+    }
+};
+
+/**
+ * @description: 取消订阅(内部) --> 确认时
  * @param {*} callback
  * @return {*}
  * @Date: 2022-04-18 17:19:52
  */
-ImagesManager.prototype.$off = function (callback) {
+ImagesManager.prototype._unConfirm = function (callback) {
     observer._unsubscribe('imagesManager', callback);
+};
+
+/**
+ * @description: 取消订阅 --> 确认时
+ * @param {*} subid
+ * @return {*}
+ * @Date: 2024-08-06 10:22:07
+ */
+ImagesManager.prototype.unConfirm = function (subid) {
+    if (subid) observer._unsubscribe('custom', null, subid, 'confirm');
 };
 
 /**

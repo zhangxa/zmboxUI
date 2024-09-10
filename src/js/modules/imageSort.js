@@ -2,8 +2,8 @@
  * @Descripttion : 带排序的图片集
  * @Author       : QianFox Team
  * @Date         : 2022-03-21 09:41:46
- * @LastEditors  : Please set LastEditors
- * @LastEditTime : 2023-02-28 16:36:44
+ * @LastEditors  : QianFox Team
+ * @LastEditTime : 2024-08-07 09:20:27
  */
 
 import { imagesManager } from './imagesManager';
@@ -199,7 +199,7 @@ ImageSort.prototype._imgLiHtml = function (id, url) {
  * @Date: 2022-04-18 17:23:37
  */
 ImageSort.prototype._addCustomer = function () {
-    imagesManager.$on(this._updateImages.bind(this));
+    imagesManager._onConfirm(this._updateImages.bind(this));
 };
 
 let imageSort = new ImageSort();
