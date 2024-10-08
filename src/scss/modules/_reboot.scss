@@ -5,7 +5,8 @@
 }
 
 body {
-    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+        '微软雅黑', Arial, sans-serif;
     font-weight: 400;
     font-size: $--font-size-base;
     color: $--color-black;
@@ -14,7 +15,8 @@ body {
 }
 
 textarea {
-    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+        '微软雅黑', Arial, sans-serif;
 }
 
 a {
@@ -28,24 +30,6 @@ a {
 
     &:active {
         color: mix($--color-black, $--color-primary, $--button-active-shade-percent);
-    }
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    color: $--color-text-regular;
-    font-weight: inherit;
-
-    &:first-child {
-        margin-top: 0;
-    }
-
-    &:last-child {
-        margin-bottom: 0;
     }
 }
 
@@ -66,6 +50,24 @@ h5,
 h6,
 p {
     font-size: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: $--color-text-regular;
+    font-weight: inherit;
+
+    &:first-child {
+        margin-top: 0;
+    }
+
+    &:last-child {
+        margin-bottom: 0;
+    }
 }
 
 p {
