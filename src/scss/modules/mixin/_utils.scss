@@ -144,7 +144,6 @@ $mediaSizeList: xs, sm, md, lg, xl, xxl, xxxl;
  * @Date: 2022-03-17 16:02:04
  */
 @mixin ellipsis-row($lineNum: 2) {
-    text-overflow: -o-ellipsis-lastline;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
